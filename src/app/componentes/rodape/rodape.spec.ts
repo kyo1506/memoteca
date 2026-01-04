@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Rodape } from './rodape';
+import { RodapeComponent } from './rodape';
 
-describe('Rodape', () => {
-  let component: Rodape;
-  let fixture: ComponentFixture<Rodape>;
+describe('RodapeComponent', () => {
+  let component: RodapeComponent;
+  let fixture: ComponentFixture<RodapeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Rodape]
+      declarations: [ RodapeComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Rodape);
+    fixture = TestBed.createComponent(RodapeComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

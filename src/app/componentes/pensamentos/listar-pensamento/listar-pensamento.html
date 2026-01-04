@@ -4,14 +4,18 @@
     <button routerLink="/criarPensamento" class="botao">Adicionar pensamento</button>
   </header>
   <div class="mural">
-    @if(listaPensamentos.length > 0) { @for (pensamento of listaPensamentos; track $index) {
-    <div>
-      <app-pensamento [pensamento]="pensamento"></app-pensamento>
-    </div>
-    } } @else {
-    <div class="ff-inter sem-pensamentos">
-      <p>Ainda não há pensamentos cadastrados!</p>
-    </div>
+    @if (listaPensamentos.length > 0) {
+      @for (pensamento of listaPensamentos; track pensamento.id) {
+        <div>
+          <app-pensamento [pensamento]="pensamento"></app-pensamento>
+        </div>
+      }
+    } @else {
+      <div class="ff-inter sem-pensamentos">
+        <p>Ainda não há pensamentos cadastrados!</p>
+      </div>
     }
   </div>
 </section>
+
+

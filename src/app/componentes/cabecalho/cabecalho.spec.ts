@@ -5,16 +5,14 @@ import { Cabecalho } from './cabecalho';
 describe('Cabecalho', () => {
   let component: Cabecalho;
   let fixture: ComponentFixture<Cabecalho>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Cabecalho]
-    })
-    .compileComponents();
+      declarations: [Cabecalho],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Cabecalho);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

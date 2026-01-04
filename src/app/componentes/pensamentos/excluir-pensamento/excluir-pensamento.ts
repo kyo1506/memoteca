@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { IPensamento } from '../pensamento';
-import { PensamentoService } from '../pensamento-service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { PensamentoService } from './../pensamento.service';
+import { Component, OnInit } from '@angular/core';
+import { Pensamento } from '../pensamento';
 
 @Component({
   selector: 'app-excluir-pensamento',
@@ -9,12 +9,11 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './excluir-pensamento.html',
   styleUrl: './excluir-pensamento.css',
 })
-export class ExcluirPensamento {
-  pensamento: IPensamento = {
-    id: '',
+export class ExcluirPensamento implements OnInit {
+  pensamento: Pensamento = {
     conteudo: '',
     autoria: '',
-    modelo: '',
+    modelo: 'modelo1',
   };
 
   constructor(
@@ -25,9 +24,11 @@ export class ExcluirPensamento {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    this.service.buscarPorId(id!).subscribe((pensamento) => {
-      this.pensamento = pensamento;
-    });
+    if (id) {
+      this.service.buscarPorId(id).subscribe((pensamento) => {
+        this.pensamento = pensamento;
+      });
+    }
   }
 
   excluirPensamento() {

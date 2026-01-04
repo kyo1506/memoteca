@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { IPensamento } from '../pensamento';
+import { Pensamento } from '../pensamento';
 import { RouterLink } from '@angular/router';
 import { NgClass } from '@angular/common';
 
@@ -9,17 +9,12 @@ import { NgClass } from '@angular/common';
   templateUrl: './pensamento.html',
   styleUrl: './pensamento.css',
 })
-export class Pensamento {
-  @Input() pensamento: IPensamento = {
-    id: '0',
+export class PensamentoComponent {
+  @Input() pensamento: Pensamento = {
     conteudo: 'I love Angular',
     autoria: 'Nay',
     modelo: 'modelo3',
   };
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   larguraPensamento(): string {
     if (this.pensamento.conteudo.length >= 256) {

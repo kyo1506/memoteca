@@ -1,6 +1,8 @@
-export interface IPensamento {
-  id?: string;
-  conteudo: string;
-  autoria: string;
-  modelo: string;
+export interface Pensamento {
+  id?: string | number
+  conteudo: string
+  autoria: string
+  modelo: string
 }
+
+

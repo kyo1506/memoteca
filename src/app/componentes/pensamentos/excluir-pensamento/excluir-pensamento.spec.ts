@@ -5,16 +5,15 @@ import { ExcluirPensamento } from './excluir-pensamento';
 describe('ExcluirPensamento', () => {
   let component: ExcluirPensamento;
   let fixture: ComponentFixture<ExcluirPensamento>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ExcluirPensamento]
+      declarations: [ ExcluirPensamento ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ExcluirPensamento);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

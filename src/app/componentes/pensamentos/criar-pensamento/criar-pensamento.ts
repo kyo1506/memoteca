@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IPensamento } from '../pensamento';
-import { PensamentoService } from '../pensamento-service';
+import { Pensamento } from '../pensamento';
+import { PensamentoService } from '../pensamento.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -11,15 +11,13 @@ import { Router } from '@angular/router';
   styleUrl: './criar-pensamento.css',
 })
 export class CriarPensamento {
-  pensamento: IPensamento = {
+  pensamento: Pensamento = {
     conteudo: '',
     autoria: '',
     modelo: 'modelo1',
   };
 
   constructor(private service: PensamentoService, private router: Router) {}
-
-  ngOnInit(): void {}
 
   criarPensamento() {
     this.service.criar(this.pensamento).subscribe(() => {

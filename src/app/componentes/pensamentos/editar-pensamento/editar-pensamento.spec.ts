@@ -5,16 +5,14 @@ import { EditarPensamento } from './editar-pensamento';
 describe('EditarPensamento', () => {
   let component: EditarPensamento;
   let fixture: ComponentFixture<EditarPensamento>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EditarPensamento]
-    })
-    .compileComponents();
+      declarations: [EditarPensamento],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EditarPensamento);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

@@ -5,16 +5,14 @@ import { CriarPensamento } from './criar-pensamento';
 describe('CriarPensamento', () => {
   let component: CriarPensamento;
   let fixture: ComponentFixture<CriarPensamento>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CriarPensamento]
-    })
-    .compileComponents();
+      declarations: [CriarPensamento],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CriarPensamento);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

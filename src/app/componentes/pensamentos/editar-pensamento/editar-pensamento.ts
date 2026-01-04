@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IPensamento } from '../pensamento';
-import { PensamentoService } from '../pensamento-service';
+import { Pensamento } from '../pensamento';
+import { PensamentoService } from '../pensamento.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -10,30 +10,43 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './editar-pensamento.html',
   styleUrl: './editar-pensamento.css',
 })
-export class EditarPensamento {
-  pensamento: IPensamento = {
-    id: '',
+export class EditarPensamento implements OnInit {
+  pensamento: Pensamento = {
     conteudo: '',
     autoria: '',
-    modelo: '',
+    modelo: 'modelo1',
   };
 
   constructor(
     private service: PensamentoService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    this.service.buscarPorId(id!).subscribe((pensamento) => {
-      this.pensamento = pensamento;
-    });
+    if (id) {
+      this.service.buscarPorId(id).subscribe({
+        next: (pensamento) => {
+          this.pensamento = pensamento;
+          this.cdr.detectChanges();
+        },
+        error: (erro) => {
+          console.error('Erro ao buscar pensamento:', erro);
+        }
+      });
+    }
   }
 
   editarPensamento() {
-    this.service.editar(this.pensamento).subscribe(() => {
-      this.router.navigate(['/listarPensamento']);
+    this.service.editar(this.pensamento).subscribe({
+      next: () => {
+        this.router.navigate(['/listarPensamento']);
+      },
+      error: (erro) => {
+        console.error('Erro ao editar pensamento:', erro);
+      }
     });
   }
 
